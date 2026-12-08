@@ -173,6 +173,34 @@ a {
     color: #F5F2ED;
 }
 
+.rate-stars {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.rate-star {
+    background: none;
+    border: 0;
+    padding: 0 2px;
+    font-size: 42px;
+    line-height: 1;
+    color: #3A3F5C;
+    transition: transform .15s, color .15s;
+}
+
+.rate-star.on {
+    color: #EBC681;
+}
+
+.rate-star:hover {
+    transform: scale(1.15);
+}
+
+#saveRating:disabled {
+    opacity: .5;
+}
+
 .bottom-nav{
     background-color: #090B13;
 }
@@ -189,6 +217,8 @@ a {
 .bottom-nav a.active {
     color: #EBC681;
 }
+
+
 
 @media (max-width: 767.98px) {
     body {

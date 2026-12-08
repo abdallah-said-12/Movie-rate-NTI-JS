@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinemood - Movie night</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="main.js"></script>
+    <style>
+      body {
+        background-color: #0d0f17;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+      }
+
+      .navbar,
+      .card-box {
+        background-color: #161925;
+        border: 1px solid #262b3d;
+        border-radius: 12px;
+      }
+
+      .dark-input {
+        background-color: #0d0f17;
+        border: 1px solid #262b3d;
+        color: #ffffff;
+      }
+
+      .dark-input:focus {
+        background-color: #0d0f17;
+        color: #ffffff;
+        border-color: #f5b942;
+        box-shadow: none;
+      }
+
+      .genre-btn {
+        border: 1px solid #3a415a;
+        color: #cccccc;
+        border-radius: 20px;
+        font-size: 14px;
+      }
+
+      .genre-btn.active {
+        background-color: #f5b942;
+        color: #000000;
+        border-color: #f5b942;
+        font-weight: bold;
+      }
+
+      .poster-box {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .movie-poster {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .match-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background-color: rgba(13, 15, 23, 0.8);
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+      }
+
+      .poster-title {
+        position: absolute;
+        bottom: 12px;
+        left: 16px;
+        right: 16px;
+        margin: 0;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark px-4 py-3">
+      <div class="container">
+        <a class="navbar-brand fw-bold text-warning" href="index.html"
+          >cinemood</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav mx-auto gap-3">
+            <li class="nav-item">
+              <a class="nav-link" href="Home.html">Discover</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#magicSection">For you</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active text-warning" href="Movienight.html"
+                >Movie night</a
+              >
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <img
+              src="./img/Alex profile photo.png"
+              alt="Alex"
+              class="rounded-circle"
+              style="width: 32px; height: 32px; object-fit: cover"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="badge bg-secondary px-3 py-2">Alex</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <h1 class="fw-bold">Different tastes. One great night.</h1>
+      <p class="text-secondary">
+        Pick your favorite genres and find a movie for everyone.
+      </p>
+
+      <div class="row g-4 mt-1">
+        <div class="col-md-5">
+          <div class="card-box p-4 mb-4">
+            <h5 class="mb-3">The Friday crew</h5>
+            <div id="crewList" class="mb-3"></div>
+            <div class="input-group mb-2">
+              <input
+                type="text"
+                id="personName"
+                class="form-control dark-input"
+                placeholder="Enter name..."
+              />
+              <button class="btn btn-outline-warning" onclick="addPerson()">
+                Add Person
+              </button>
+            </div>
+            <button
+              class="btn btn-dark border-secondary w-100"
+              onclick="copyInviteLink()"
+            >
+              Copy invite link ↗
+            </button>
+          </div>
+
+          <div class="card-box p-4">
+            <h5 class="mb-1">What's your vibe?</h5>
+            <p class="small text-secondary" id="currentTurnText">
+              Add a person first to pick genres
+            </p>
+            <div class="d-flex flex-wrap gap-2 my-3" id="genreButtons">
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Sci-Fi')"
+              >
+                Sci-Fi
+              </button>
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Adventure')"
+              >
+                Adventure
+              </button>
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Comedy')"
+              >
+                Comedy
+              </button>
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Drama')"
+              >
+                Drama
+              </button>
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Thriller')"
+              >
+                Thriller
+              </button>
+              <button
+                class="btn genre-btn"
+                onclick="toggleGenre(this, 'Fantasy')"
+              >
+                Fantasy
+              </button>
+            </div>
+            <button
+              class="btn btn-warning w-100 fw-bold"
+              onclick="findBestMovie(false)"
+            >
+              Find Our Movie
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="card-box p-4 h-100">
+            <h5 class="mb-3">Meet your movie for tonight.</h5>
+            <div id="movieResult">
+              <div class="poster-box mb-3">
+                <img
+                  id="movieImg"
+                  src="./img/Afterglow group pick poster.jpg"
+                  class="movie-poster"
+                  alt="Movie"
+                  onerror="
+                    this.src =
+                      'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1200&q=80'
+                  "
+                />
+                <span class="match-tag" id="matchScore">94% group match</span>
+                <h4 class="poster-title" id="movieTitle">AFTERGLOW</h4>
+              </div>
+
+              <p class="small text-warning mb-1" id="movieGenres">
+                Sci-Fi • Adventure • Drama
+              </p>
+              <p class="text-secondary mb-4" id="movieDesc">
+                A big adventure with a very human heart.
+              </p>
+
+              <div class="d-flex gap-2">
+                <button
+                  class="btn btn-warning fw-bold px-4"
+                  onclick="watchMovie()"
+                >
+                  Let's watch this ↗
+                </button>
+                <button
+                  class="btn btn-outline-light"
+                  onclick="findBestMovie(true)"
+                >
+                  Try another pick ↻
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
