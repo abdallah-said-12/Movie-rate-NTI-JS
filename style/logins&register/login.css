@@ -1,0 +1,80 @@
+body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.login-card {
+    max-width: 420px;
+    background-color: #131218;
+    border: 1px solid #24222c;
+    border-radius: 16px;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+.brand-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #f3c669;
+    color: #09090b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.custom-input {
+    background-color: #1b1922;
+    border: 1px solid #2d2a37;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.custom-input::placeholder {
+    color: #71717a;
+}
+
+.custom-input:focus {
+    background-color: #1b1922;
+    color: #ffffff;
+    border-color: #f3c669;
+    box-shadow: 0 0 0 0.2rem rgba(243, 198, 105, 0.15);
+}
+
+.btn-gold {
+    background-color: #f3c669;
+    color: #09090b;
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background-color: #e5b552;
+    color: #09090b;
+}
+
+.register-link {
+    color: #f3c669;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+.error-msg {
+    color: #f87171;
+}
