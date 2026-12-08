@@ -173,6 +173,9 @@ a {
     color: #F5F2ED;
 }
 
+.bottom-nav{
+    background-color: #090B13;
+}
 
 .bottom-nav a {
     display: flex;

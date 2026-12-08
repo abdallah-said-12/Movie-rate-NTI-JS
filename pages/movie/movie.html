@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../../style/movie/bootstrap.css">
-    <link rel="stylesheet" href="../../style/movie/movie.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="movie.css">
     <title>Cinemood</title>
 </head>
 
@@ -16,28 +16,29 @@
         <div class="container px-4 px-md-3 d-flex align-items-center justify-content-between py-3">
             <a class="logo" href="#"><b>c</b> cinemood</a>
             <ul class="nav d-none d-md-flex">
-                <li class="nav-item"><a class="nav-link" href="#">Discover</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">For you</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Movie night</a></li>
+                <li class="nav-item"><a class="nav-link" href="discover.html">Discover</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="for-you.html">For you</a></li>
+                <li class="nav-item"><a class="nav-link" href="movie-night.html">Movie night</a></li>
             </ul>
             <div class="d-flex align-items-center gap-3">
                 <button type="button" class="btn p-0 text-white-50" aria-label="Search"><i
                         class="fa-solid fa-magnifying-glass"></i></button>
-                <img src="./res/Dexter Morgan.jfif" class="avatar" alt="Alex">
-                <p class="user-name mb-0 d-none d-md-block" id="userName">Dexter Morgan</p>
+                <img src="Dexter Morgan.jfif" class="avatar" alt="Alex">
+                <a class="nav-link user-name" id="userName" href="profile.html">Dexter Morgan</a>
 
             </div>
         </div>
     </nav>
 
     <main class="container px-4 px-md-3 my-3 my-md-4">
-        <a href="#" class="back-link"><i class="fa-solid fa-arrow-left me-1"></i> Back to your picks</a>
+        <a href="for-you.html" class="back-link"><i class="fa-solid fa-arrow-left me-1"></i> Back to your picks</a>
 
-        <section class="hero row g-0 align-items-center mx-0 mt-3 mt-md-4 p-md-5">
+        <section class="hero row g-0 align-items-center mx-0 mt-3 mt-md-4 p-md-5" id="hero">
             <div
                 class="trailer col-12 col-md-5 order-md-last d-flex flex-column justify-content-center align-items-center rounded-4 mb-3 mb-md-0">
-                <button type="button" class="play-btn mb-2" aria-label="Play trailer" data-bs-toggle="modal"
-                    data-bs-target="#trailerModal"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="play-btn" data-bs-toggle="modal" data-bs-target="#trailerModal">
+                    <i class="fa-solid fa-play"></i>
+                </button>
                 <small id="trailerInfo"></small>
             </div>
             <div class="col-12 col-md-7">
@@ -68,7 +69,7 @@
                     <div class="d-flex align-items-center gap-3 mb-2">
                         <span class="score" id="score"></span>
                         <div>
-                            <div class="stars" id="avgStars">★★★★★</div><small class="muted" id="ratingCount"></small>
+                            <div class="stars" id="avgStars"></div><small class="muted" id="ratingCount"></small>
                         </div>
                     </div>
                     <p class="small muted mb-0" id="communityQuote"></p>
@@ -87,16 +88,16 @@
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <article class="cine-card h-100">
-                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r1Name">Jamie L.</b><span
+                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r1Name"></b><span
                                 class="stars" id="r1Stars">★★★★★</span></div>
                         <h3 class="fs-5" id="r1Title"></h3>
-                        <p class="small muted" id="r1Text">Came for the action, stayed for the performances.</p>
-                        <small class="muted" id="r1Meta">2 days ago</small>
+                        <p class="small muted" id="r1Text"></p>
+                        <small class="muted" id="r1Meta"></small>
                     </article>
                 </div>
                 <div class="col-12 col-md-6">
                     <article class="cine-card h-100">
-                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r2Name">Sam R.</b><span
+                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r2Name"></b><span
                                 class="stars" id="r2Stars">★★★★★</span></div>
                         <div id="spoilerWarning" class="text-center py-2">
                             <p class="fw-semibold">This review contains spoilers</p>
@@ -104,13 +105,12 @@
                             <button type="button" class="btn btn-cine btn-dark-cine" id="revealBtn">Reveal
                                 review</button>
                         </div>
-                        <p id="spoilerText" class="d-none">Your spoiler review goes here.</p>
-                        <small class="muted d-block mt-3" id="r2Meta">3 days ago</small>
+                        <p id="r2Text" class="d-none muted small"></p>
+                        <small class="muted d-block mt-3" id="r2Meta"></small>
                     </article>
                 </div>
             </div>
-            <div class="d-grid d-md-block mt-4"><button type="button" class="btn btn-cine btn-dark-cine">Write a review
-                    ↗</button></div>
+            <div class="d-grid d-md-block mt-4"><button type="button" class="btn btn-cine btn-dark-cine">Write a review ↗</button></div>
         </section>
     </main>
 
@@ -122,18 +122,18 @@
     </footer>
 
 
-    <div class="modal fade" id="trailerModal" tabindex="-1" aria-labelledby="trailerTitle" aria-hidden="true"
-        data-bs-backdrop="static">
+    <div class="modal fade" id="trailerModal" data-bs-backdrop="static" tabindex="-1"
+        aria-labelledby="trailerModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content trailer-content">
-                <div class="modal-header border-0">
-                    <h2 class="modal-title fs-6" id="trailerTitle"></h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+                <div class="modal-header ">
+                    <h2 class="modal-title fs-6" id="trailerModalLabel"></h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"
+                        style="color: #F5F2ED"></button>
                 </div>
                 <div class="modal-body pt-0">
                     <div class="ratio ratio-16x9">
-                        <iframe id="trailerFrame" data-src="" title="The Dark Knight trailer"
+                        <iframe id="trailerFrame" title=""
                             allow="autoplay; encrypted-media; picture-in-picture"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
@@ -144,15 +144,15 @@
 
     <nav class="bottom-nav fixed-bottom d-md-none">
         <div class="d-flex justify-content-around py-3">
-            <a href="#"><i class="fa-solid fa-house"></i><span>Discover</span></a>
-            <a href="#" class="active"><i class="fa-regular fa-star"></i><span>For you</span></a>
-            <a href="#"><i class="fa-solid fa-user-group"></i><span>Movie night</span></a>
-            <a href="#"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+            <a href="discover.html"><i class="fa-solid fa-house"></i><span>Discover</span></a>
+            <a href="for-you.html" class="active"><i class="fa-regular fa-star"></i><span>For you</span></a>
+            <a href="movie-night.html"><i class="fa-solid fa-user-group"></i><span>Movie night</span></a>
+            <a href="profile.html"><i class="fa-regular fa-user"></i><span>Profile</span></a>
         </div>
     </nav>
 
-    <script src="./res/bootstrap.bundle.js"></script>
-    <script type="module" src="movie.js"></script>
+    <script src="bootstrap.bundle.js"></script>
+    <script src="movie.js"></script>
 </body>
 
 </html>
