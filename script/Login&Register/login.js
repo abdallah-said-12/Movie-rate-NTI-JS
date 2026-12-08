@@ -35,7 +35,7 @@ loginForm.addEventListener('submit', function (e) {
 
     // Find user by email
     let user = users.find(user =>
-        user.email.toLowerCase() == email.toLowerCase()
+        user.email.toLowerCase() == email
     )
 
     if (!user) {
@@ -60,5 +60,5 @@ loginForm.addEventListener('submit', function (e) {
     alert(`Welcome back, ${user.name}!`)
 
     // Redirect to Home
-    window.location.href = '../home.html'
+    window.location.href = '../../pages/home/Home.html'
 });
