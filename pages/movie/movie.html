@@ -6,26 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="bootstrap.css">
-    <link rel="stylesheet" href="movie.css">
+    <link rel="stylesheet" href="../../style/movie/bootstrap.css">
+    <link rel="stylesheet" href="../../style/movie/movie.css">
     <title>Cinemood</title>
 </head>
 
 <body>
     <nav class="cinemood-nav sticky-top">
         <div class="container px-4 px-md-3 d-flex align-items-center justify-content-between py-3">
-            <a class="logo" href="#"><b>c</b> cinemood</a>
+            <a class="logo" href="../../home/Home.html"><b>c</b> cinemood</a>
             <ul class="nav d-none d-md-flex">
-                <li class="nav-item"><a class="nav-link" href="discover.html">Discover</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="for-you.html">For you</a></li>
-                <li class="nav-item"><a class="nav-link" href="movie-night.html">Movie night</a></li>
+                <li class="nav-item"><a class="nav-link" href="../../pages/discover.html">Discover</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="../../pages/foryou.html">For you</a></li>
+                <li class="nav-item"><a class="nav-link" href="../../movienight/movienight.html">Movie night</a></li>
             </ul>
             <div class="d-flex align-items-center gap-3">
                 <button type="button" class="btn p-0 text-white-50" aria-label="Search"><i
                         class="fa-solid fa-magnifying-glass"></i></button>
-                <img src="Dexter Morgan.jfif" class="avatar" alt="Alex">
-                <a class="nav-link user-name" id="userName" href="profile.html">Dexter Morgan</a>
-
+                <img src="../../images/Dexter Morgan.jfif" class="avatar" id="navAvatar" alt="Alex">
+                <a class="nav-link user-name" id="userName" href="../../pages/profile/profile.html">Dexter Morgan</a>
             </div>
         </div>
     </nav>
@@ -50,8 +49,9 @@
                 </div>
                 <p class="tagline" id="tagline"></p>
                 <div class="d-grid d-md-flex gap-2">
-                    <button type="button" class="btn btn-cine btn-gold">＋ Add to watchlist</button>
-                    <button type="button" class="btn btn-cine btn-dark-cine">☆ Rate this movie</button>
+                    <button type="button" class="btn btn-cine btn-gold" id="watchlistBtn">＋ Add to watchlist</button>
+                    <button type="button" class="btn btn-cine btn-dark-cine" id="rateBtn" data-bs-toggle="modal"
+                        data-bs-target="#rateModal">☆ Rate this movie</button>
                 </div>
             </div>
         </section>
@@ -110,7 +110,8 @@
                     </article>
                 </div>
             </div>
-            <div class="d-grid d-md-block mt-4"><button type="button" class="btn btn-cine btn-dark-cine">Write a review ↗</button></div>
+            <div class="d-grid d-md-block mt-4"><button type="button" class="btn btn-cine btn-dark-cine">Write a review
+                    ↗</button></div>
         </section>
     </main>
 
@@ -133,8 +134,7 @@
                 </div>
                 <div class="modal-body pt-0">
                     <div class="ratio ratio-16x9">
-                        <iframe id="trailerFrame" title=""
-                            allow="autoplay; encrypted-media; picture-in-picture"
+                        <iframe id="trailerFrame" title="" allow="autoplay; encrypted-media; picture-in-picture"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                 </div>
@@ -142,6 +142,32 @@
         </div>
     </div>
 
+    <div class="modal fade" id="rateModal" tabindex="-1" aria-labelledby="rateModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content trailer-content">
+                <div class="modal-header border-0">
+                    <h2 class="modal-title fs-6" id="rateModalLabel">Rate this movie</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pt-0">
+                    <p class="muted small" id="rateMovieName"></p>
+                    <div class="rate-stars" id="rateStars">
+                        <button type="button" class="rate-star" data-value="1" aria-label="1 star">☆</button>
+                        <button type="button" class="rate-star" data-value="2" aria-label="2 stars">☆</button>
+                        <button type="button" class="rate-star" data-value="3" aria-label="3 stars">☆</button>
+                        <button type="button" class="rate-star" data-value="4" aria-label="4 stars">☆</button>
+                        <button type="button" class="rate-star" data-value="5" aria-label="5 stars">☆</button>
+                    </div>
+                    <p class="small muted mt-2 mb-0" id="rateLabel">Tap a star</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-between">
+                    <button type="button" class="btn btn-sm text-white-50" id="clearRating">Remove rating</button>
+                    <button type="button" class="btn btn-cine btn-gold" id="saveRating" disabled>Save rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <nav class="bottom-nav fixed-bottom d-md-none">
         <div class="d-flex justify-content-around py-3">
             <a href="discover.html"><i class="fa-solid fa-house"></i><span>Discover</span></a>
@@ -151,8 +177,8 @@
         </div>
     </nav>
 
-    <script src="bootstrap.bundle.js"></script>
-    <script src="movie.js"></script>
+    <script src="../../script/movie/bootstrap.bundle.js"></script>
+    <script type="module" src="../../script/movie/movie.js"></script>
 </body>
 
 </html>
