@@ -1,4 +1,4 @@
-import { getUsers, saveUsers, getCurrentUser, saveCurrentUser, removeCurrentUser } from '../storage.js'
+import { getUsers, saveUsers, getCurrentUser, saveCurrentUser, removeCurrentUser } from './storage.js'
 
 let currentUser = getCurrentUser()
 let users = getUsers()
