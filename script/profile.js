@@ -2,35 +2,25 @@ import { getUsers, saveUsers, getCurrentUser, saveCurrentUser, removeCurrentUser
 
 let currentUser = getCurrentUser()
 let users = getUsers()
-
-let navName = document.getElementById('navName')
-let navAvatar = document.getElementById('navAvatar')
-let profileName = document.getElementById('profileName')
-let profileBio = document.getElementById('profileBio')
-let profileAvatar = document.getElementById('profileAvatar')
-let profileSince = document.getElementById('profileSince')
-let editBtn = document.getElementById('editBtn')
-let logoutBtn = document.getElementById('logoutBtn')
-
-let modal = new bootstrap.Modal(document.getElementById('editModal'))
-let editForm = document.getElementById('editForm')
-let avatarPreview = document.getElementById('avatarPreview')
-let avatarInput = document.getElementById('avatarInput')
-let avatarError = document.getElementById('avatarError')
-let nameInput = document.getElementById('nameInput')
-let nameError = document.getElementById('nameError')
-let bioInput = document.getElementById('bioInput')
-
-let nameRegex = /^[A-Za-z]{3,}\s[A-Za-z]{3,}$/
-let defaultBio = profileBio.textContent
-let newAvatar = ''
 let user = null
 
 if (currentUser) {
     user = users.find(u => u.email.toLowerCase() == currentUser.email.toLowerCase())
 }
 
+let defaultBio = document.getElementById('profileBio').textContent
+
 function showProfile() {
+    let navName = document.getElementById('navName')
+    let navAvatar = document.getElementById('navAvatar')
+    let profileName = document.getElementById('profileName')
+    let profileBio = document.getElementById('profileBio')
+    let profileAvatar = document.getElementById('profileAvatar')
+    let profileSince = document.getElementById('profileSince')
+    let statWatched = document.getElementById('statWatched')
+    let statRated = document.getElementById('statRated')
+    let statWatchlist = document.getElementById('statWatchlist')
+
     let firstName = user.name.split(' ')[0]
 
     navName.textContent = firstName
@@ -50,6 +40,10 @@ function showProfile() {
     if (user.joinedAt) {
         profileSince.textContent = new Date(user.joinedAt).getFullYear()
     }
+
+    statWatched.textContent = user.watched ? user.watched.length : 0
+    statRated.textContent = user.rated ? user.rated.length : 0
+    statWatchlist.textContent = user.watchlist ? user.watchlist.length : 0
 }
 
 if (user) {
@@ -58,6 +52,16 @@ if (user) {
     removeCurrentUser()
     window.location.href = '../login&register/login.html'
 }
+
+let editBtn = document.getElementById('editBtn')
+let modal = new bootstrap.Modal(document.getElementById('editModal'))
+let nameInput = document.getElementById('nameInput')
+let bioInput = document.getElementById('bioInput')
+let avatarPreview = document.getElementById('avatarPreview')
+let profileAvatar = document.getElementById('profileAvatar')
+let nameError = document.getElementById('nameError')
+let avatarError = document.getElementById('avatarError')
+let newAvatar = ''
 
 editBtn.addEventListener('click', function () {
     newAvatar = ''
@@ -70,6 +74,8 @@ editBtn.addEventListener('click', function () {
 
     modal.show()
 })
+
+let avatarInput = document.getElementById('avatarInput')
 
 avatarInput.addEventListener('change', function () {
     avatarError.textContent = ''
@@ -92,6 +98,9 @@ avatarInput.addEventListener('change', function () {
 
     reader.readAsDataURL(file)
 })
+
+let editForm = document.getElementById('editForm')
+let nameRegex = /^[A-Za-z]{3,}\s[A-Za-z]{3,}$/
 
 editForm.addEventListener('submit', function (e) {
     e.preventDefault()
@@ -121,6 +130,8 @@ editForm.addEventListener('submit', function (e) {
     showProfile()
     modal.hide()
 })
+
+let logoutBtn = document.getElementById('logoutBtn')
 
 logoutBtn.addEventListener('click', function () {
     removeCurrentUser()
