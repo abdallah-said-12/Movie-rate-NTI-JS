@@ -1,4 +1,4 @@
-import { getUsers, saveCurrentUser } from './storage.js'
+import { getUsers, saveCurrentUser } from '../storage.js'
 
 let loginForm = document.getElementById('login')
 
@@ -35,7 +35,7 @@ loginForm.addEventListener('submit', function (e) {
 
     // Find user by email
     let user = users.find(user =>
-        user.email.toLowerCase() == email
+        user.email.toLowerCase() == email.toLowerCase()
     )
 
     if (!user) {

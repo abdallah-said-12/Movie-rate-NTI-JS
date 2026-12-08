@@ -1,4 +1,4 @@
-import { getUsers, saveUsers } from './storage.js'
+import { getUsers, saveUsers } from '../storage.js'
 
 
 let registerform = document.getElementById('register')
