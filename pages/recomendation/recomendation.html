@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cinemood | For you</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="../../style/recomendation/recomendation.css" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="#" class="d-flex align-items-center gap-2 fw-semibold fs-5">
+                <span class="gold fs-4 fw-bold">c</span> cinemood
+            </a>
+
+            <nav class="nav-links d-none d-md-flex gap-4">
+                <a href="#">Discover</a>
+                <a href="#" class="active">For you</a>
+                <a href="#">Movie night</a>
+            </nav>
+
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-search"></i>
+                <span class="avatar rounded-circle"><img src="../../images/profile.png" alt=""></span>
+                <span class="d-none d-md-inline small">Alex</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="pt-4 pt-md-5 pb-3">
+            <p class="eyebrow mb-3">The right film, right now</p>
+            <h1 class="mb-3">
+                <span class="d-none d-md-inline">Your next “that was so good.”</span>
+                <span class="d-md-none">A little more you.</span>
+            </h1>
+            <p class="muted small mb-3">A few films we think you’ll love, inspired by your mood and taste.</p>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <button class="pill mood-btn"><span class="dot d-inline-block rounded-circle me-2"></span>Feeling excited</button>
+                <span class="muted small">Big worlds. Bigger feelings.</span>
+            </div>
+        </section>
+
+        <section class="line d-flex justify-content-between align-items-center py-3">
+            <div class="d-flex flex-wrap gap-2">
+                <button class="pill">All genres <i class="bi bi-chevron-down muted"></i></button>
+                <button class="pill">Any year <i class="bi bi-chevron-down muted"></i></button>
+                <button class="pill">Rating 4+ <i class="bi bi-chevron-down muted"></i></button>
+                <button class="pill d-none d-md-inline-block">Where to watch <i class="bi bi-chevron-down muted"></i></button>
+            </div>
+            <span class="muted small d-none d-md-inline">Best match first <i class="bi bi-chevron-down"></i></span>
+        </section>
+
+        <div class="line d-flex justify-content-between py-3 mb-2">
+            <span class="muted small">6 films, picked for your mood</span>
+            <a href="#" class="gold small d-none d-md-inline">Refresh my picks <i class="bi bi-arrow-repeat"></i></a>
+        </div>
+
+        <section class="row row-cols-2 row-cols-md-3 g-3 g-md-4">
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/afterglow.jpg" alt="Afterglow poster" class="position-absolute w-100 h-100 object-fit-cover" style="object-position: 55% center;">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">98% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">Afterglow</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">Afterglow</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.8 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Sci-fi</span>
+                    <span class="pill tag d-none d-md-inline">Adventure</span>
+                    <span class="muted small d-md-none">Sci-fi · Adventure</span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/kyoto.jpg" alt="Midnight in Kyoto poster" class="position-absolute w-100 h-100 object-fit-cover">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">96% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">Midnight in Kyoto</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">Midnight in Kyoto</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.6 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Romance</span>
+                    <span class="pill tag d-none d-md-inline">Drama</span>
+                    <span class="muted small d-md-none">Romance · Drama</span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/escape.jpg" alt="The Grand Escape poster" class="position-absolute w-100 h-100 object-fit-cover">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">94% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">The Grand Escape</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">The Grand Escape</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.5 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Adventure</span>
+                    <span class="pill tag d-none d-md-inline">Comedy</span>
+                    <span class="muted small d-md-none">Adventure · Comedy</span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/slow.jpg" alt="Somewhere Slow poster" class="position-absolute w-100 h-100 object-fit-cover">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">93% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">Somewhere Slow</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">Somewhere Slow</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.7 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Drama</span>
+                    <span class="pill tag d-none d-md-inline">Feel-good</span>
+                    <span class="muted small d-md-none">Drama · Feel-good</span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/blue.jpg" alt="Beyond the Blue poster" class="position-absolute w-100 h-100 object-fit-cover">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">92% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">Beyond the Blue</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">Beyond the Blue</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.6 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Fantasy</span>
+                    <span class="pill tag d-none d-md-inline">Adventure</span>
+                    <span class="muted small d-md-none">Fantasy · Adventure</span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="poster position-relative overflow-hidden d-flex align-items-end">
+                    <img src="../../images/light.jpg" alt="Last Light poster" class="position-absolute w-100 h-100 object-fit-cover">
+                    <span class="match badge fw-normal position-absolute top-0 start-0 m-3">89% match</span>
+                    <h2 class="position-relative w-100 m-0 fw-normal text-uppercase">Last Light</h2>
+                </div>
+                <p class="fw-medium mt-3 mb-1">Last Light</p>
+                <p class="muted small mb-2"><i class="bi bi-star-fill gold"></i> 4.4 <span class="d-none d-md-inline">· 2026</span></p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="pill tag d-none d-md-inline">Thriller</span>
+                    <span class="pill tag d-none d-md-inline">Mystery</span>
+                    <span class="muted small d-md-none">Thriller · Mystery</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="text-center py-5">
+            <h2 class="fs-5 mb-2">Not quite your vibe?</h2>
+            <p class="muted small mb-3">Try another mood. Your next favorite is out there.</p>
+            <button class="pill mood-btn">Change my mood <i class="bi bi-arrow-up-right"></i></button>
+        </section>
+    </main>
+
+    <footer class="line muted small py-4 d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <span>cinemood / A little less scrolling. A lot more cinema.</span>
+            <span class="d-flex gap-4">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <span>Made for movie people <span class="gold">★</span></span>
+            </span>
+        </div>
+    </footer>
+
+    <nav class="bottom-nav fixed-bottom d-md-none d-flex justify-content-around py-2">
+        <a href="#" class="d-flex flex-column align-items-center gap-1"><i class="bi bi-house"></i>Discover</a>
+        <a href="#" class="active d-flex flex-column align-items-center gap-1"><i class="bi bi-stars"></i>For you</a>
+        <a href="#" class="d-flex flex-column align-items-center gap-1"><i class="bi bi-people"></i>Movie night</a>
+        <a href="#" class="d-flex flex-column align-items-center gap-1"><i class="bi bi-person"></i>Profile</a>
+    </nav>
+
+    <script src="./recomendation.js"></script>
+</body>
+</html>
