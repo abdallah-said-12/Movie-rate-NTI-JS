@@ -118,14 +118,3 @@ document.getElementById("trailerModal").addEventListener("hidden.bs.modal", () =
 
 const currentUser = localStorage.getItem("currentUser");
 
-if (currentUser) {
-  fetchRealMovies();
-} else {
-  document.getElementById("cardsRow").innerHTML = `
-    <div class="col-12 text-center py-5">
-      <p class="text-light fs-5">لازم تسجل دخول الأول عشان تشوف الأفلام.</p>
-      <a href="login.html" class="btn btn-danger px-4">تسجيل الدخول</a>
-    </div>
-  `;
-  document.getElementById("gridSubtitle").textContent = "";
-}

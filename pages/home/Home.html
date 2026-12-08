@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cinemood</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #090a0f;
+        color: #f4f5f8;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      .top-bar {
+        background-color: #090a0f;
+        border-bottom: 1px solid #171923;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid #f5b942;
+        color: #f5b942;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-card {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        min-height: 430px;
+        background-color: #11131d;
+        border: 1px solid #1e2232;
+      }
+
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.5;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(9, 10, 15, 0.92) 0%,
+          rgba(9, 10, 15, 0.58) 55%,
+          rgba(9, 10, 15, 0.82) 100%
+        );
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        min-height: 430px;
+        padding: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .btn-gold {
+        background-color: #f5b942;
+        color: #090a0f;
+        border: none;
+        font-weight: 600;
+        border-radius: 8px;
+      }
+
+      .btn-gold:hover {
+        background-color: #e5aa35;
+        color: #090a0f;
+      }
+
+      .btn-ghost-dark {
+        background-color: rgba(18, 21, 32, 0.85);
+        color: #e4e7f0;
+        border: 1px solid #2b3044;
+        border-radius: 8px;
+      }
+
+      .mood-pill {
+        background-color: #121520;
+        color: #cfd3e0;
+        border: 1px solid #232738;
+        border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .mood-pill.active {
+        border-color: #f5b942;
+        color: #ffffff;
+        background-color: #191d2c;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .poster-card {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        background-color: #141724;
+        border: 1px solid #202436;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .poster-card:hover {
+        transform: translateY(-4px);
+        border-color: #f5b942;
+      }
+
+      .poster-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .poster-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(9, 10, 15, 0.1) 0%,
+          rgba(9, 10, 15, 0.18) 55%,
+          rgba(9, 10, 15, 0.92) 100%
+        );
+      }
+
+      .match-pill {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        background-color: rgba(12, 14, 22, 0.78);
+        color: #e6e8f0;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .play-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: rgba(245, 185, 66, 0.92);
+        color: #090a0f;
+        font-size: 12px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .poster-big-title {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.7px;
+        line-height: 1.15;
+        text-transform: uppercase;
+      }
+
+      .cta-box {
+        background-color: #10131d;
+        border: 1px solid #1e2334;
+        border-radius: 16px;
+        padding: 36px 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-md navbar-dark top-bar py-3">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 fw-semibold"
+          href="#"
+        >
+          <span class="brand-mark">c</span>
+          <span>cinemood</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navBar"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navBar">
+          <ul class="navbar-nav mx-auto gap-md-4 small">
+            <li class="nav-item">
+              <a class="nav-link active text-warning fw-medium" href="./Home.html"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../recoomendation/recommendation.html">For you</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../movieNight/Movienight.html">Movie night</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3 small">
+            <div class="d-flex align-items-center gap-2">
+              <img
+                src="../../images/Dexter Morgan.jfif"
+                alt="Alex"
+                class="rounded-circle"
+                style="width: 26px; height: 26px; object-fit: cover"
+                onerror="this.style.display = 'none'"
+              />
+              <span>Alex</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-4">
+      <section class="hero-card">
+        <img
+          id="heroImage"
+          src="../../images/Al pacino.jfif"
+          alt="Spotlight"
+          class="hero-bg" />
+        <div class="hero-overlay"></div>
+
+        <div class="hero-inner">
+          <div>
+            <div
+              class="text-uppercase text-secondary small mb-2"
+              style="letter-spacing: 1.5px; font-size: 11px"
+            >
+              For every you. For every mood.
+            </div>
+          </div>
+
+          <div class="row align-items-end">
+            <div class="col-md-7">
+              <h1
+                class="fw-bold mb-3"
+                style="font-size: 46px; line-height: 1.08"
+              >
+                Great films.<br />Even better feelings.
+              </h1>
+              <p class="text-light mb-4 small" style="opacity: 0.85">
+                Find a film that meets you where you are.<br />
+                A little mood. A little movie magic.
+              </p>
+              <div class="d-flex gap-2">
+                <a href="#moodPicker" class="btn btn-gold px-4 py-2 small">
+                  Find my movie ↗
+                </a>
+                <a
+                  href="#magicSection"
+                  class="btn btn-ghost-dark px-4 py-2 small"
+                >
+                  Explore films
+                </a>
+              </div>
+            </div>
+            
+            <div class="col-md-5 text-md-end mt-4 mt-md-0">
+              <div
+                class="text-uppercase text-secondary mb-1"
+                style="font-size: 10px; letter-spacing: 1.5px"
+              >
+                Tonight's spotlight
+              </div>
+              <div class="fs-3 fw-semibold" id="spotTitle">Loading...</div>
+              <div class="small text-secondary" id="spotSub">
+                Fetching from TMDB...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="small text-secondary mt-2 mb-5" style="font-size: 12px">
+        Thoughtfully picked. Never an endless scroll.
+      </div>
+
+      <section id="moodPicker" class="text-center my-5 py-3">
+        <h2 class="fw-semibold mb-1" style="font-size: 30px">
+          How are you feeling today?
+        </h2>
+        <p class="small text-secondary mb-4">There's a great movie for that.</p>
+
+        <div
+          class="d-flex flex-wrap justify-content-center gap-2"
+          id="moodsWrap"
+        >
+          <button
+            class="btn mood-pill active"
+            onclick="selectMood(this, 'Happy', 35)"
+          >
+            <span class="dot" style="background-color: #f5b942"></span>Happy
+          </button>
+          <button class="btn mood-pill" onclick="selectMood(this, 'Sad', 18)">
+            <span class="dot" style="background-color: #79b8ff"></span>Sad
+          </button>
+          <button
+            class="btn mood-pill"
+            onclick="selectMood(this, 'Excited', 12)"
+          >
+            <span class="dot" style="background-color: #f59e0b"></span>Excited
+          </button>
+          <button
+            class="btn mood-pill"
+            onclick="selectMood(this, 'Relaxed', 10749)"
+          >
+            <span class="dot" style="background-color: #34d399"></span>Relaxed
+          </button>
+          <button
+            class="btn mood-pill"
+            onclick="selectMood(this, 'Scared', 27)"
+          >
+            <span class="dot" style="background-color: #f87171"></span>Scared
+          </button>
+        </div>
+
+        <p class="text-secondary mt-3 mb-0" style="font-size: 12px">
+          Your mood, your movie. Change it anytime.
+        </p>
+      </section>
+
+      <section id="magicSection" class="my-5 pt-2">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+          <div>
+            <h3 class="fw-semibold mb-1" style="font-size: 26px" id="gridTitle">
+              A little movie magic
+            </h3>
+            <p class="small text-secondary mb-0" id="gridSubtitle">
+              Click any film to watch its trailer.
+            </p>
+          </div>
+          <button
+            class="btn btn-link text-secondary text-decoration-none small p-0"
+            onclick="fetchRealMovies()"
+          >
+            Explore all films ↗
+          </button>
+        </div>
+
+        <div class="row g-4" id="cardsRow"></div>
+      </section>
+
+      <section class="cta-box my-5">
+        <div
+          class="text-uppercase text-warning mb-2"
+          style="font-size: 11px; letter-spacing: 1.5px"
+        >
+          Good company. One great pick.
+        </div>
+        <h2 class="fw-semibold mb-2" style="font-size: 32px">
+          More friends. Less “what should we watch?”
+        </h2>
+        <p class="small text-secondary mb-4">
+          Bring your people. We'll find the film you can all agree on.
+        </p>
+        <a href="../movieNight/Movienight.html" class="btn btn-gold px-4 py-2 small">
+          Plan a movie night ↗
+        </a>
+      </section>
+
+      <footer
+        class="d-flex flex-wrap justify-content-between align-items-center pt-4 pb-2 small text-secondary"
+        style="border-top: 1px solid #161923; font-size: 12px"
+      >
+        <div>
+          <span class="text-light fw-medium">cinemood</span> · A little less
+          scrolling. A lot more cinema.
+        </div>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary text-decoration-none">About</a>
+          <a href="#" class="text-secondary text-decoration-none">Privacy</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="modal fade" id="trailerModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div
+          class="modal-content text-light"
+          style="background-color: #10131d; border: 1px solid #232738"
+        >
+          <div class="modal-header" style="border-bottom: 1px solid #1e2334">
+            <div>
+              <h5 class="modal-title fw-bold mb-0" id="mTitle">Movie Title</h5>
+              <small class="text-warning" id="mMeta">★ 8.0 · 2026</small>
+            </div>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              onclick="stopVideo()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="ratio ratio-16x9 mb-3 rounded overflow-hidden bg-black">
+              <iframe
+                id="trailerFrame"
+                src=""
+                title="Movie Trailer"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="small text-secondary mb-3" id="mOverview"></p>
+            <a
+              id="ytFallbackBtn"
+              href="#"
+              target="_blank"
+              class="btn btn-gold btn-sm"
+            >
+              Open on YouTube ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../script/home/script.js" type="module"></script>
+  </body>
+</html>
