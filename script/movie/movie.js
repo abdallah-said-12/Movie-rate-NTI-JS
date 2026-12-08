@@ -1,4 +1,4 @@
-import { getUsers, saveUsers, getCurrentUser } from '../../script/storage.js';
+import { getUsers, saveUsers, getCurrentUser } from '../storage.js';
 
 
 
