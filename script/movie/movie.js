@@ -1,4 +1,4 @@
-const API_KEY = '4c0c3ba876fcb43aa5bbcf4a36a00b4d';
+const API_KEY = '364ec6a84d9b4aa951803ba61c2a8391';
 const Youtube_API_KEY = 'AIzaSyCj9-Npl0kKmzZtwpWChiFT13cSbbXnMBc';
 const BASE = 'https://api.themoviedb.org/3';
 const IMG = 'https://image.tmdb.org/t/p';
