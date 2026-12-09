@@ -1,148 +1,313 @@
-const API_KEY = '364ec6a84d9b4aa951803ba61c2a8391';
-const Youtube_API_KEY = 'AIzaSyCj9-Npl0kKmzZtwpWChiFT13cSbbXnMBc';
-const BASE = 'https://api.themoviedb.org/3';
-const IMG = 'https://image.tmdb.org/t/p';
+import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from "../storage.js"
 
-let movieId = new URLSearchParams(location.search).get('id');
+const API_KEY = "9a45e63fefce745fa16aaed3d1eac752"
+const BASE_URL = "https://api.themoviedb.org/3"
+const IMG_URL = "https://image.tmdb.org/t/p/w500"
+const FALLBACK_POSTER = "../../images/Afterglow group pick poster.jpg"
 
-let movieTitle = document.getElementById("movieTitle");
-let hero = document.getElementById("hero");
-let movieDetails = document.getElementById("movieDetails");
-let overview = document.getElementById("overview");
-let genres = document.getElementById("genres");
-let tagline = document.getElementById("tagline");
-let director = document.getElementById("director");
-let cast = document.getElementById("cast");
-let score = document.getElementById("score");
-let avgStars = document.getElementById("avgStars");
-let communityQuote = document.getElementById("communityQuote");
-let ratingCount = document.getElementById("ratingCount");
-let r1Name = document.getElementById("r1Name");
-let r1Stars = document.getElementById("r1Stars");
-let r1Text = document.getElementById("r1Text");
-let r1Meta = document.getElementById("r1Meta");
-let r2Name = document.getElementById("r2Name");
-let r2Stars = document.getElementById("r2Stars");
-let r2Text = document.getElementById("r2Text");
-let r2Meta = document.getElementById("r2Meta");
-let trailerFrame = document.getElementById("trailerFrame");
-let trailerInfo = document.getElementById("trailerInfo");
-let trailerModal = document.getElementById("trailerModal");
-let trailerModalLabel = document.getElementById("trailerModalLabel");
-let spoilerSwitch = document.getElementById("spoilerSwitch");
-let spoilerWarning = document.getElementById("spoilerWarning");
+let movieId = new URLSearchParams(location.search).get("id")
 
-async function getMovieDetails(id) {
+let movie = null
+let currentUser = getCurrentUser()
+let users = getUsers()
+let user = null
+let myRating = 0
+
+if (currentUser) {
+    user = users.find(item => item.email.toLowerCase() == currentUser.email.toLowerCase())
+}
+
+let stateLine = document.getElementById("stateLine")
+let movieHead = document.getElementById("movieHead")
+let poster = document.getElementById("poster")
+let movieTitle = document.getElementById("movieTitle")
+let movieMeta = document.getElementById("movieMeta")
+let genres = document.getElementById("genres")
+let overview = document.getElementById("overview")
+let directorLine = document.getElementById("directorLine")
+let producerLine = document.getElementById("producerLine")
+let castLine = document.getElementById("castLine")
+let ratePanel = document.getElementById("ratePanel")
+let signInPanel = document.getElementById("signInPanel")
+let starsBox = document.getElementById("stars")
+let starButtons = document.querySelectorAll(".star")
+let rateHint = document.getElementById("rateHint")
+let watchedBtn = document.getElementById("watchedBtn")
+let reviewInput = document.getElementById("reviewInput")
+let reviewError = document.getElementById("reviewError")
+let reviewBtn = document.getElementById("reviewBtn")
+let reviewsList = document.getElementById("reviewsList")
+let trailerBtn = document.getElementById("trailerBtn")
+let trailerBox = document.getElementById("trailerBox")
+let trailerClose = document.getElementById("trailerClose")
+let trailerFrame = document.getElementById("trailerFrame")
+let trailerId = ""
+
+function cleanText(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
+}
+
+function today() {
+    let now = new Date()
+    let day = String(now.getDate()).padStart(2, "0")
+    let month = String(now.getMonth() + 1).padStart(2, "0")
+    return day + "/" + month + "/" + now.getFullYear()
+}
+
+async function getMovie() {
+    if (!movieId) {
+        stateLine.textContent = "No movie selected. Go back to Discover and pick one."
+        return
+    }
+
+    stateLine.textContent = "Loading movie..."
+
     try {
+        let res = await fetch(`${BASE_URL}/movie/${movieId}?api_key=${API_KEY}&append_to_response=credits,videos`)
 
-        const res = await fetch(
-            `${BASE}/movie/${id}?api_key=${API_KEY}&append_to_response=videos,credits,release_dates,reviews`
-        );
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        renderMoviePage(await res.json());
+        if (!res.ok) {
+            throw new Error("HTTP " + res.status)
+        }
+
+        movie = await res.json()
+        stateLine.textContent = ""
+        showMovie()
     } catch (err) {
-        console.log(err);
-        movieTitle.textContent = "Error fetching movie details";
+        console.log(err)
+        stateLine.textContent = "Could not load this movie. Please try again later."
     }
 }
-function renderMoviePage(movie) {
-    document.title = `${movie.title} · cinemood`;
-    movieTitle.textContent = movie.title;
-    trailerModalLabel.textContent = `${movie.title} - Trailer`;
-    tagline.textContent = movie.tagline;
-    overview.textContent = movie.overview;
-    let year = movie.release_date.split('-')[0];
-    let length = `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m`;
-    let certification = movie.release_dates.results.find((country) => country.iso_3166_1 === "US").release_dates[0].certification;
-    movieDetails.textContent = `${year} • ${certification} • ${length} `;
-    let genreList = movie.genres.map((genre) => genre.name);
-    genres.innerHTML = genreList.map((genre) => `<span class="genre">${genre}</span>`).join('');
-    let directorname = movie.credits.crew.find((member) => member.job === "Director").name;
-    director.textContent = `Director: ${directorname}`;
-    let castList = movie.credits.cast.slice(0, 5).map((actor) => actor.name);
-    cast.textContent = `Cast: ${castList.join(', ')}`;
-    let rating = movie.vote_average.toFixed(1);
-    score.textContent = rating;
-    const filled = Math.round(movie.vote_average / 2);
-    avgStars.textContent = '★'.repeat(filled) + '☆'.repeat(5 - filled);
-    ratingCount.textContent = `(${movie.vote_count} ratings)`;
-    function getReview(rating) {
-        if (rating >= 8) return 'Loved by almost everyone who watched it.';
-        if (rating >= 7) return 'Well liked, a safe pick for movie night.';
-        if (rating >= 6) return 'Mixed feelings, but worth a try.';
-        if (rating > 0) return 'Divisive. Not everyone enjoyed this one.';
-        return 'Not enough ratings yet.';
-    }
-    communityQuote.textContent = getReview(movie.vote_average);
 
-    if (movie.backdrop_path) {
-        hero.style.setProperty('--poster', `url(${IMG}/w1280${movie.backdrop_path})`);
-    }
+function showMovie() {
+    document.title = movie.title + " | cinemood"
 
-    getReviewDetails(movie.reviews.results);
-    let trailer = movie.videos.results.find((video) => video.type === "Trailer" && video.site === "YouTube");
+    poster.src = movie.poster_path ? IMG_URL + movie.poster_path : FALLBACK_POSTER
+    poster.alt = movie.title
+
+    movieTitle.textContent = movie.title
+
+    let year = movie.release_date ? movie.release_date.slice(0, 4) : "—"
+    let runtime = movie.runtime ? Math.floor(movie.runtime / 60) + "h " + movie.runtime % 60 + "m" : "—"
+    movieMeta.textContent = year + " • " + runtime + " • ★ " + movie.vote_average.toFixed(1) + " (" + movie.vote_count + " votes)"
+
+    genres.innerHTML = ""
+    movie.genres.forEach(function (genre) {
+        genres.innerHTML += `<span class="genre">${genre.name}</span>`
+    })
+
+    overview.textContent = movie.overview || "No description available."
+
+    let directorMember = movie.credits.crew.find(member => member.job == "Director")
+    let producerMember = movie.credits.crew.find(member => member.job == "Producer")
+
+    directorLine.textContent = "Director: " + (directorMember ? directorMember.name : "Unknown")
+    producerLine.textContent = "Producer: " + (producerMember ? producerMember.name : "Unknown")
+
+    let castNames = movie.credits.cast.slice(0, 6).map(actor => actor.name)
+    castLine.textContent = "Cast: " + (castNames.length ? castNames.join(", ") : "Unknown")
+
+    let trailer = movie.videos ? movie.videos.results.find(video => video.site == "YouTube" && video.type == "Trailer") : null
+
     if (trailer) {
-        getTrailerDuration(trailer.key).then((duration) => {
-            if (duration) trailerInfo.textContent = `Trailer · ${duration}`;
-        });
+        trailerId = trailer.key
+        trailerBtn.classList.remove("d-none")
     }
-    trailerModal.addEventListener('show.bs.modal', () => {
-        if (trailer) {
-            trailerFrame.src = `https://www.youtube.com/embed/${trailer.key}?autoplay=1`;
+
+    movieHead.classList.remove("d-none")
+
+    if (user) {
+        showRatePanel()
+    } else {
+        signInPanel.classList.remove("d-none")
+    }
+
+    showReviews()
+}
+
+function paintStars(count) {
+    starButtons.forEach(function (star, index) {
+        if (index < count) {
+            star.classList.add("on")
+        } else {
+            star.classList.remove("on")
         }
-    });
-    trailerModal.addEventListener('hidden.bs.modal', () => {
-        if (trailer) {
-            trailerFrame.src = '';
+    })
+}
+
+function showRatePanel() {
+    ratePanel.classList.remove("d-none")
+
+    let oldRating = (user.rated || []).find(item => item.movieId == movie.id)
+
+    if (oldRating) {
+        myRating = oldRating.rating
+        rateHint.textContent = "You rated this film " + myRating + " of 5."
+    }
+
+    paintStars(myRating)
+    paintWatched()
+}
+
+function saveUser() {
+    saveUsers(users)
+
+    currentUser.rated = user.rated || []
+    currentUser.reviews = user.reviews || []
+    currentUser.watched = user.watched || []
+
+    saveCurrentUser(currentUser)
+}
+
+function saveRating() {
+    let rated = user.rated || []
+    let oldRating = rated.find(item => item.movieId == movie.id)
+
+    if (oldRating) {
+        oldRating.rating = myRating
+    } else {
+        rated.push({ movieId: movie.id, rating: myRating })
+    }
+
+    user.rated = rated
+    saveUser()
+
+    rateHint.textContent = "You rated this film " + myRating + " of 5."
+}
+
+starButtons.forEach(function (star) {
+    let value = Number(star.dataset.value)
+
+    star.addEventListener("mouseenter", function () {
+        paintStars(value)
+    })
+
+    star.addEventListener("click", function () {
+        if (!user) return
+
+        myRating = value
+        paintStars(myRating)
+        saveRating()
+    })
+})
+
+starsBox.addEventListener("mouseleave", function () {
+    paintStars(myRating)
+})
+
+function isWatched() {
+    return (user.watched || []).includes(movie.id)
+}
+
+function paintWatched() {
+    if (isWatched()) {
+        watchedBtn.textContent = "✓ Watched"
+        watchedBtn.classList.add("on")
+    } else {
+        watchedBtn.textContent = "☆ Mark as watched"
+        watchedBtn.classList.remove("on")
+    }
+}
+
+watchedBtn.addEventListener("click", function () {
+    let watched = user.watched || []
+
+    if (isWatched()) {
+        user.watched = watched.filter(id => id != movie.id)
+    } else {
+        user.watched = watched.concat(movie.id)
+    }
+
+    saveUser()
+    paintWatched()
+})
+
+reviewBtn.addEventListener("click", function () {
+    let text = reviewInput.value.trim()
+    reviewError.textContent = ""
+
+    if (text == "") {
+        reviewError.textContent = "Please write something first."
+        return
+    }
+
+    let reviews = user.reviews || []
+    let oldReview = reviews.find(item => item.movieId == movie.id)
+
+    if (oldReview) {
+        oldReview.text = text
+        oldReview.rating = myRating
+        oldReview.date = today()
+    } else {
+        reviews.push({
+            movieId: movie.id,
+            movieTitle: movie.title,
+            rating: myRating,
+            text: text,
+            date: today()
+        })
+    }
+
+    user.reviews = reviews
+    saveUser()
+
+    reviewInput.value = ""
+    showReviews()
+})
+
+function showReviews() {
+    reviewsList.innerHTML = ""
+    let movieReviews = []
+
+    users.forEach(function (item) {
+        let reviews = item.reviews || []
+
+        reviews.forEach(function (review) {
+            if (review.movieId == movie.id) {
+                movieReviews.push({ name: item.name, review: review })
+            }
+        })
+    })
+
+    if (movieReviews.length == 0) {
+        reviewsList.innerHTML = `<p class="reviews-empty">No reviews yet. Be the first one to write about it.</p>`
+        return
+    }
+
+    movieReviews.forEach(function (item) {
+        let stars = ""
+
+        if (item.review.rating > 0) {
+            stars = "★".repeat(item.review.rating) + "☆".repeat(5 - item.review.rating)
         }
-    });
 
+        reviewsList.innerHTML += `
+            <article class="review-card">
+                <div class="review-head">
+                    <b>${cleanText(item.name)}</b>
+                    <span class="review-stars">${stars}</span>
+                </div>
+                <p class="review-text">${cleanText(item.review.text)}</p>
+                <small class="review-date">${item.review.date}</small>
+            </article>
+        `
+    })
 }
-function getReviewDetails(review) {
-    let [review1, review2] = review;
-    if (review1) {
-        r1Name.textContent = review1.author;
-        r1Stars.textContent = '★'.repeat(Math.round(review1.author_details.rating / 2)) + '☆'.repeat(5 - Math.round(review1.author_details.rating / 2));
-        r1Text.textContent = review1.content.slice(0,500).trim()+'...';
-        r1Meta.textContent = `${review1.author_details.rating}/10 • ${review1.created_at.slice(0, 10)}`;
+
+trailerBtn.addEventListener("click", function () {
+    trailerFrame.src = "https://www.youtube.com/embed/" + trailerId + "?autoplay=1"
+    trailerBox.classList.remove("d-none")
+})
+
+trailerClose.addEventListener("click", function () {
+    trailerFrame.src = ""
+    trailerBox.classList.add("d-none")
+})
+
+trailerBox.addEventListener("click", function (event) {
+    if (event.target == trailerBox) {
+        trailerFrame.src = ""
+        trailerBox.classList.add("d-none")
     }
-    if (review2) {
-        r2Name.textContent = review2.author;
-        r2Stars.textContent = '★'.repeat(Math.round(review2.author_details.rating / 2)) + '☆'.repeat(5 - Math.round(review2.author_details.rating / 2));
-        r2Text.textContent = review2.content.slice(0,500).trim()+'...';
-        r2Meta.textContent = `${review2.author_details.rating}/10 • ${review2.created_at.slice(0, 10)}`;
-    }
-}
-function toggleSpoiler() {
-    let spoiler = spoilerSwitch.checked;
-    spoilerWarning.classList.toggle('d-none', !spoiler);
-    r2Text.classList.toggle('d-none', spoiler);
-}
-document.getElementById('revealBtn').addEventListener('click', () => {
-    spoilerSwitch.checked = false;
-    toggleSpoiler();
-});
-spoilerSwitch.addEventListener('change', toggleSpoiler);
+})
 
-
-async function getTrailerDuration(videoId) {
-    try {
-        const res = await fetch(
-            `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoId}&key=${Youtube_API_KEY}`
-        );
-        if (!res.ok) return '';
-        const data = await res.json();
-        const iso = data.items?.[0]?.contentDetails.duration; // "PT2M34S"
-        if (!iso) return '';
-        const [, h = 0, m = 0, s = 0] =
-            iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/) || [];
-        const mins = Number(h) * 60 + Number(m);
-        return `${mins}:${String(s).padStart(2, '0')}`;
-    } catch (err) {
-        console.log(err);
-        return '';
-    }
-}
-
-
-getMovieDetails(movieId);
+getMovie()

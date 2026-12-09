@@ -11,13 +11,11 @@ loginForm.addEventListener('submit', function (e) {
     let email = document.getElementById('email').value
     let password = document.getElementById('password').value
 
-    // Reset errors
     emailError.textContent = ''
     passwordError.textContent = ''
 
     let isValid = true
 
-    // Check empty inputs
     if (email == '') {
         emailError.textContent = 'Email is required'
         isValid = false
@@ -30,10 +28,8 @@ loginForm.addEventListener('submit', function (e) {
 
     if (!isValid) return
 
-    // Get users from LocalStorage
     let users = getUsers()
 
-    // Find user by email
     let user = users.find(user =>
         user.email.toLowerCase() == email
     )
@@ -43,22 +39,20 @@ loginForm.addEventListener('submit', function (e) {
         return;
     }
 
-    // Check password
     if (user.password !== password) {
         passwordError.textContent = 'Incorrect password'
         return;
     }
 
-    // Save current user
     let currentUser = {
         name: user.name,
-        email: user.email
+        email: user.email,
+        avatar: user.avatar || ''
     }
 
     saveCurrentUser(currentUser)
 
     alert(`Welcome back, ${user.name}!`)
 
-    // Redirect to Home
     window.location.href = '../../pages/home/Home.html'
 });

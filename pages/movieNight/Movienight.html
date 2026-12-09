@@ -8,7 +8,7 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <script src="../../script/movieNight/main.js"></script>
+    <script defer src="../../script/movieNight/main.js"></script>
     <style>
       body {
         background-color: #0d0f17;
@@ -84,48 +84,26 @@
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
       }
     </style>
-  </head>
+    <link rel="stylesheet" href="../../style/navbar.css" />
+</head>
   <body>
-    <nav class="navbar navbar-expand-lg navbar-dark px-4 py-3">
-      <div class="container">
-        <a class="navbar-brand fw-bold text-warning" href="index.html"
-          >cinemood</a
-        >
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navMenu"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-          <ul class="navbar-nav mx-auto gap-3">
-            <li class="nav-item">
-              <a class="nav-link" href="index.html">Discover</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="index.html#magicSection">For you</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active text-warning" href="Movienight.html"
-                >Movie night</a
-              >
-            </li>
-          </ul>
-          <div class="d-flex align-items-center gap-2">
-            <img
-              src="./img/Alex profile photo.png"
-              alt="Alex"
-              class="rounded-circle"
-              style="width: 32px; height: 32px; object-fit: cover"
-              onerror="this.style.display = 'none'"
-            />
-            <span class="badge bg-secondary px-3 py-2">Alex</span>
-          </div>
-        </div>
+    <header class="cn-nav">
+      <div class="cn-inner">
+        <a class="cn-brand" href="../home/Home.html"><span class="cn-mark">c</span> cinemood</a>
+
+        <nav class="cn-links">
+          <a href="../home/Home.html">Home</a>
+          <a href="../recoomendation/recommendation.html">Discover</a>
+          <a href="Movienight.html" class="active">Movie night</a>
+        </nav>
+
+        <a class="cn-user" id="navUser" href="../profile/profile.html">
+          <img id="navAvatar" class="cn-avatar" alt="Your profile photo" />
+          <span id="navAvatarEmpty" class="cn-avatar-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg></span>
+          <span id="navName">Sign in</span>
+        </a>
       </div>
-    </nav>
+    </header>
 
     <div class="container my-4">
       <h1 class="fw-bold">Different tastes. One great night.</h1>
@@ -255,6 +233,7 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="../../script/navbar.js"></script>
+</body>
 </html>

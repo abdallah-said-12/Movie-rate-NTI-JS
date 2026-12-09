@@ -4,155 +4,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie | cinemood</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../../style/movie/bootstrap.css">
     <link rel="stylesheet" href="../../style/movie/movie.css">
-    <title>Cinemood</title>
+    <link rel="stylesheet" href="../../style/navbar.css">
 </head>
 
 <body>
-    <nav class="cinemood-nav sticky-top">
-        <div class="container px-4 px-md-3 d-flex align-items-center justify-content-between py-3">
-            <a class="logo" href="#"><b>c</b> cinemood</a>
-            <ul class="nav d-none d-md-flex">
-                <li class="nav-item"><a class="nav-link" href="discover.html">Discover</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="for-you.html">For you</a></li>
-                <li class="nav-item"><a class="nav-link" href="movie-night.html">Movie night</a></li>
-            </ul>
-            <div class="d-flex align-items-center gap-3">
-                <button type="button" class="btn p-0 text-white-50" aria-label="Search"><i
-                        class="fa-solid fa-magnifying-glass"></i></button>
-                <img src="../../images/Dexter Morgan.jfif" class="avatar" alt="Alex">
-                <a class="nav-link user-name" id="userName" href="../profile/profile.html">Dexter Morgan</a>
+    <header class="cn-nav">
+      <div class="cn-inner">
+        <a class="cn-brand" href="../home/Home.html"><span class="cn-mark">c</span> cinemood</a>
 
+        <nav class="cn-links">
+          <a href="../home/Home.html">Home</a>
+          <a href="../recoomendation/recommendation.html">Discover</a>
+          <a href="../movieNight/Movienight.html">Movie night</a>
+        </nav>
+
+        <a class="cn-user" id="navUser" href="../profile/profile.html">
+          <img id="navAvatar" class="cn-avatar" alt="Your profile photo" />
+          <span id="navAvatarEmpty" class="cn-avatar-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg></span>
+          <span id="navName">Sign in</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container px-4 my-4">
+        <a class="back-link" href="../recoomendation/recommendation.html">← Back to Discover</a>
+
+        <p class="state-line" id="stateLine"></p>
+
+        <section class="movie-head row g-4 mt-1 d-none" id="movieHead">
+            <div class="col-12 col-md-4 col-lg-3">
+                <img class="poster" id="poster" alt="">
             </div>
-        </div>
-    </nav>
-
-    <main class="container px-4 px-md-3 my-3 my-md-4">
-        <a href="for-you.html" class="back-link"><i class="fa-solid fa-arrow-left me-1"></i> Back to your picks</a>
-
-        <section class="hero row g-0 align-items-center mx-0 mt-3 mt-md-4 p-md-5" id="hero">
-            <div
-                class="trailer col-12 col-md-5 order-md-last d-flex flex-column justify-content-center align-items-center rounded-4 mb-3 mb-md-0">
-                <button type="button" class="play-btn" data-bs-toggle="modal" data-bs-target="#trailerModal">
-                    <i class="fa-solid fa-play"></i>
-                </button>
-                <small id="trailerInfo"></small>
-            </div>
-            <div class="col-12 col-md-7">
-                <span class="match">✦ 98% match for you</span>
+            <div class="col-12 col-md-8 col-lg-9">
                 <h1 class="movie-title" id="movieTitle"></h1>
-                <p class="movie-details" id="movieDetails"> · · </p>
-                <div class="d-flex flex-wrap gap-2 mb-4" id="genres">
 
-                </div>
-                <p class="tagline" id="tagline"></p>
-                <div class="d-grid d-md-flex gap-2">
-                    <button type="button" class="btn btn-cine btn-gold">＋ Add to watchlist</button>
-                    <button type="button" class="btn btn-cine btn-dark-cine">☆ Rate this movie</button>
-                </div>
+                <button class="trailer-btn d-none" id="trailerBtn" type="button">▶ Watch trailer</button>
+                <p class="movie-meta" id="movieMeta"></p>
+                <div class="genres" id="genres"></div>
+                <p class="overview" id="overview"></p>
+                <p class="credit" id="directorLine"></p>
+                <p class="credit" id="producerLine"></p>
+                <p class="credit" id="castLine"></p>
             </div>
         </section>
 
-        <div class="row g-4 mt-4 mt-md-5">
-            <div class="col-12 col-lg-7">
-                <h2 class="section-title">The story</h2>
-                <p class="muted" id="overview"></p>
-                <p class="small" id="director"></p>
-                <p class="small muted" id="cast"></p>
-            </div>
-            <div class="col-12 col-lg-5">
-                <div class="cine-card">
-                    <p class="card-label">THE COMMUNITY SAYS</p>
-                    <div class="d-flex align-items-center gap-3 mb-2">
-                        <span class="score" id="score"></span>
-                        <div>
-                            <div class="stars" id="avgStars"></div><small class="muted" id="ratingCount"></small>
-                        </div>
-                    </div>
-                    <p class="small muted mb-0" id="communityQuote"></p>
-                </div>
-            </div>
-        </div>
+        <section class="panel d-none" id="ratePanel">
+            <h2 class="panel-title">Your rating</h2>
 
-        <section class="mt-5">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-                <h2 class="section-title mb-0">The conversation</h2>
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" role="switch" id="spoilerSwitch" checked>
-                    <label class="form-check-label small" for="spoilerSwitch">Hide spoilers</label>
-                </div>
+            <div class="stars" id="stars">
+                <button class="star" type="button" data-value="1">★</button>
+                <button class="star" type="button" data-value="2">★</button>
+                <button class="star" type="button" data-value="3">★</button>
+                <button class="star" type="button" data-value="4">★</button>
+                <button class="star" type="button" data-value="5">★</button>
             </div>
-            <div class="row g-3">
-                <div class="col-12 col-md-6">
-                    <article class="cine-card h-100">
-                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r1Name"></b><span
-                                class="stars" id="r1Stars">★★★★★</span></div>
-                        <h3 class="fs-5" id="r1Title"></h3>
-                        <p class="small muted" id="r1Text"></p>
-                        <small class="muted" id="r1Meta"></small>
-                    </article>
-                </div>
-                <div class="col-12 col-md-6">
-                    <article class="cine-card h-100">
-                        <div class="d-flex justify-content-between mb-3"><b class="small" id="r2Name"></b><span
-                                class="stars" id="r2Stars">★★★★★</span></div>
-                        <div id="spoilerWarning" class="text-center py-2">
-                            <p class="fw-semibold">This review contains spoilers</p>
-                            <p class="small muted">Let the story surprise you.</p>
-                            <button type="button" class="btn btn-cine btn-dark-cine" id="revealBtn">Reveal
-                                review</button>
-                        </div>
-                        <p id="r2Text" class="d-none muted small"></p>
-                        <small class="muted d-block mt-3" id="r2Meta"></small>
-                    </article>
-                </div>
-            </div>
-            <div class="d-grid d-md-block mt-4"><button type="button" class="btn btn-cine btn-dark-cine">Write a review ↗</button></div>
+            <p class="hint" id="rateHint">Click a star to rate this film.</p>
+
+            <button class="watched-btn" id="watchedBtn" type="button">☆ Mark as watched</button>
+
+            <label class="review-label" for="reviewInput">Write a review</label>
+            <textarea class="review-input" id="reviewInput" rows="3"
+                placeholder="What did you think about it?"></textarea>
+            <p class="error-line" id="reviewError"></p>
+            <button class="send-btn" id="reviewBtn" type="button">Post review</button>
+        </section>
+
+        <section class="panel signin-panel d-none" id="signInPanel">
+            <p>Sign in to rate this film, write a review and mark it as watched.</p>
+            <a class="send-btn" href="../login&register/login.html">Sign in</a>
+        </section>
+
+        <section class="reviews-block">
+            <h2 class="panel-title">Reviews</h2>
+            <div id="reviewsList"></div>
         </section>
     </main>
 
-    <footer class="site-footer d-none d-md-block py-5 mt-5">
-        <div class="container d-flex justify-content-between small muted">
-            <span>cinemood / A little less scrolling. A lot more cinema.</span>
-            <div class="d-flex gap-4"><a href="#">About</a><a href="#">Privacy</a></div>
-        </div>
-    </footer>
-
-
-    <div class="modal fade" id="trailerModal" data-bs-backdrop="static" tabindex="-1"
-        aria-labelledby="trailerModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content trailer-content">
-                <div class="modal-header ">
-                    <h2 class="modal-title fs-6" id="trailerModalLabel"></h2>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"
-                        style="color: #F5F2ED"></button>
-                </div>
-                <div class="modal-body pt-0">
-                    <div class="ratio ratio-16x9">
-                        <iframe id="trailerFrame" title=""
-                            allow="autoplay; encrypted-media; picture-in-picture"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    </div>
-                </div>
-            </div>
+    <div class="trailer-box d-none" id="trailerBox">
+        <div class="trailer-inner">
+            <button class="trailer-close" id="trailerClose" type="button">×</button>
+            <iframe id="trailerFrame" src="" title="Trailer" allow="autoplay; encrypted-media" allowfullscreen></iframe>
         </div>
     </div>
 
-    <nav class="bottom-nav fixed-bottom d-md-none">
-        <div class="d-flex justify-content-around py-3">
-            <a href="discover.html"><i class="fa-solid fa-house"></i><span>Discover</span></a>
-            <a href="for-you.html" class="active"><i class="fa-regular fa-star"></i><span>For you</span></a>
-            <a href="movie-night.html"><i class="fa-solid fa-user-group"></i><span>Movie night</span></a>
-            <a href="profile.html"><i class="fa-regular fa-user"></i><span>Profile</span></a>
-        </div>
-    </nav>
-
-    <script src="../../script/movie/bootstrap.bundle.js"></script>
-    <script src="../../script/movie/movie.js"></script>
+    <script type="module" src="../../script/movie/movie.js"></script>
+    <script defer src="../../script/navbar.js"></script>
 </body>
 
 </html>
