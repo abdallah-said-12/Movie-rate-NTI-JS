@@ -1,5 +1,5 @@
-const API_KEY = "4c0c3ba876fcb43aa5bbcf4a36a00b4d";
-const IMG_URL = "https://image.tmdb.org/t/p";
+const API_KEY = "9a45e63fefce745fa16aaed3d1eac752";
+const IMG_URL = "https://image.tmdb.org/t/p/w500";
 const HERO_IMG_URL = "https://image.tmdb.org/t/p/w1280";
 
 let currentMood = "Happy";
@@ -124,7 +124,7 @@ if (currentUser) {
   document.getElementById("cardsRow").innerHTML = `
     <div class="col-12 text-center py-5">
       <p class="text-light fs-5">لازم تسجل دخول الأول عشان تشوف الأفلام.</p>
-      <a href="login.html" class="btn btn-danger px-4">تسجيل الدخول</a>
+      <a href="../login&register/login.html" class="btn btn-danger px-4">تسجيل الدخول</a>
     </div>
   `;
   document.getElementById("gridSubtitle").textContent = "";

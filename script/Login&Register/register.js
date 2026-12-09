@@ -15,14 +15,12 @@ let passwordRegex = /^.{8,}$/
 registerform.addEventListener('submit', function(e) {
     e.preventDefault()
 
-    // Get input values
 
     let name = document.getElementById('name').value
     let email = document.getElementById('email').value
     let password = document.getElementById('password').value
     let cpassword = document.getElementById('cpassword').value
 
-    // Reset errors
     nameError.textContent = ''
     emailError.textContent = ''
     passwordError.textContent = ''
@@ -30,25 +28,21 @@ registerform.addEventListener('submit', function(e) {
 
     let isValid = true
 
-    // Name validation
     if (!nameRegex.test(name)) {
         nameError.textContent = 'Please enter a valid name'
         isValid = false
     }
 
-    // Email validation
     if (!emailRegex.test(email)) {
         emailError.textContent = 'Please enter a valid email'
         isValid = false
     }
 
-    // Password validation
     if (!passwordRegex.test(password)) {
         passwordError.textContent = 'Password must be at least 8 characters'
         isValid = false
     }
 
-    // Confirm password validation
     if (password !== cpassword) {
         cpasswordError.textContent = 'Passwords do not match'
         isValid = false
@@ -56,12 +50,10 @@ registerform.addEventListener('submit', function(e) {
 
     if (!isValid) return;
 
-    // Get existing users
     let users = getUsers()
 
 
 
-    // Check if email already exists
     let existingUser = users.find(user => user.email.toLowerCase() == email.toLowerCase())
 
     if (existingUser) {
@@ -69,20 +61,17 @@ registerform.addEventListener('submit', function(e) {
         return;
     }
 
-    // Create new user
     let newUser = {
         name: name,
         email: email,
         password: password
     }
 
-    // Save new user
     users.push(newUser)
     saveUsers(users)
 
     alert('Registration successful!')
 
-    // Redirect to login
     window.location.href = 'login.html'
 
 })
